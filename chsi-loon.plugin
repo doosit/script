@@ -1,0 +1,13 @@
+#!name = 学信网学籍信息修改
+#!desc = 修改学信网（chsi.com.cn）返回的入学日期、毕业日期、学籍状态、学制、院校名称
+#!author = lead
+#!tag = 复写,学信网
+#!system = iOS,iPadOS,macOS
+#!date = 2026-12-06
+#!loon_version = 3.2.3(749)
+
+[Rewrite]
+^https?://[^/]*chsi\.com\.cn response-body-replace-regex "rxrq"\s*:\s*"[^"]*" "rxrq":"2026年09月01日" "byrq"\s*:\s*"[^"]*" "byrq":"2030年06月30日" "xjzt"\s*:\s*"[^"]*" "xjzt":"在籍（注册学籍）" "xz"\s*:\s*"[^"]*" "xz":"4年" "yxmc"\s*:\s*"[^"]*" "yxmc":"清华大学"
+
+[MITM]
+hostname = %APPEND% *.chsi.com.cn, chsi.com.cn
